@@ -16,6 +16,6 @@ public class DocumentFactory {
     }
 
     public static Document createDocument(String selectedType) {
-        return null;
+        return create(selectedType);
     }
 }
