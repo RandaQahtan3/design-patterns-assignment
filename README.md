@@ -1,28 +1,24 @@
-# Creational Design Patterns
+# Creational Design Patterns Assignment
 
-This Java project contains the two examples required in the assignment.
+This repository contains the two required exercises and the bonus implementation.
 
-## Examples
+## 1. Document Editor — Factory Pattern
 
-- **Document Editor – Factory Pattern:** creates PDF, Word, or HTML documents based on the selected format.
-- **Car Configuration – Builder Pattern:** builds a car step by step with required and optional features.
+- Supports PDF, Word, and HTML documents.
+- Uses a common `Document` interface.
+- `DocumentFactory` creates the selected document type.
+- `DocumentEditor` works without depending on concrete document classes.
 
-The `car-management-app` module is the bonus example. It creates a configured car and saves its information through the document factory.
+## 2. Car Configuration — Builder Pattern
 
-## Run the project
+- Builds a car step by step using `CarBuilder`.
+- Supports engine, transmission, interior, exterior, and safety options.
+- Optional features can be added without using a large constructor.
 
-1. Open the repository in IntelliJ IDEA.
-2. Load it as a Maven project and select JDK 17.
-3. Run `CarApp.java` from the `car-management-app` module.
+## Bonus
 
-To run the tests and check the required 85% coverage:
-
-```bash
-mvn clean verify
-```
-
-The coverage reports are generated in the `target/site/jacoco` folder of the Document Editor and Car Configurator modules.
-
-## Reference
-
-[Creational design patterns reference](https://github.com/DianaScurtu/design_patterns/tree/main/creational_design_patterns)
+- Unit tests are included for both exercises.
+- JaCoCo checks that line coverage is at least 85%.
+- Car Configurator coverage: 100%.
+- Document Editor coverage: 96.9%.
+- The `car-management-app` module combines both exercises in one application.
