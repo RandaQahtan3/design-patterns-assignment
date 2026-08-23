@@ -18,9 +18,9 @@ public class Car {
         this.model = model;
         this.engine = engine;
         this.transmission = transmission;
-        this.interiorFeatures = interiorFeatures;
-        this.exteriorOptions = exteriorOptions;
-        this.safetyFeatures = safetyFeatures;
+        this.interiorFeatures = List.copyOf(interiorFeatures);
+        this.exteriorOptions = List.copyOf(exteriorOptions);
+        this.safetyFeatures = List.copyOf(safetyFeatures);
     }
 
     public String getModel() { return model; }

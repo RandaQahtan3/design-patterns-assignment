@@ -27,11 +27,28 @@ class CarBuilderTest {
         assertEquals(2, car.getInteriorFeatures().size());
         assertEquals(1, car.getExteriorOptions().size());
         assertEquals(2, car.getSafetyFeatures().size());
+        assertTrue(car.toString().contains("SUV"));
     }
 
     @Test
     void shouldThrowExceptionWhenRequiredFieldsMissing() {
         CarBuilder builder = new CarBuilder();
         assertThrows(IllegalStateException.class, builder::build);
+    }
+
+    @Test
+    void builtCarShouldNotChangeWhenBuilderIsReused() {
+        CarBuilder builder = new CarBuilder()
+                .model("Sedan")
+                .engine("V6")
+                .transmission("Manual")
+                .addInterior("GPS");
+
+        Car car = builder.build();
+        builder.addInterior("Sound System");
+
+        assertEquals(1, car.getInteriorFeatures().size());
+        assertThrows(UnsupportedOperationException.class,
+                () -> car.getInteriorFeatures().add("Leather Seats"));
     }
 }
